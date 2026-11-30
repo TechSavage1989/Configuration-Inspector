@@ -119,9 +119,12 @@
  // Auvik "Connected To": "GigabitEthernet0/1  on SW2" (interface sheet) or
  // "SW2 through GigabitEthernet0/1" (device sheet; the port belongs to SW2).
  function parseConnectedOn(v){var all=parseConnectedList(v);return all[0]||null;}
- function parseConnectedList(v){var s=present(v);if(!s)return [];var out=[];s.split(/,\s+/).forEach(function(part){var m=part.match(/^(.*?)\s+on\s+(.+)$/);if(!m){if(out.length&&!/\son\s/.test(part))out[out.length-1].device+=', '+part;else out.push({device:part.trim(),port:''});return;}var port=m[1].trim();out.push({device:m[2].trim(),port:PLACEHOLDER_PORT.test(port)?'':port});});return out;}
- function parseThrough(v){return splitList(v).map(function(part){var m=part.match(/^(.*?)\s+through\s+(.+)$/);if(!m)return {device:part,port:''};var port=m[2].trim();return {device:m[1].trim(),port:PLACEHOLDER_PORT.test(port)?'':port};});}
+ function parseConnectedList(v){var s=present(v);if(!s)return [];var out=[];s.split(/,\s+/).forEach(function(part){var m=part.match(/^(.*?)\s+on\s+(.+)$/);if(!m){if(out.length&&!/\son\s/.test(part))out[out.length-1].device+=', '+part;else out.push({device:part.trim(),port:''});return;}var port=m[1].trim();out.push({device:m[2].trim(),port:PLACEHOLDER_PORT.test(port)?'':port,wireless:WIRELESS_PORT.test(port)});});return out;}
+ function parseThrough(v){return splitList(v).map(function(part){var m=part.match(/^(.*?)\s+through\s+(.+)$/);if(!m)return {device:part,port:''};var port=m[2].trim();return {device:m[1].trim(),port:PLACEHOLDER_PORT.test(port)?'':port,wireless:WIRELESS_PORT.test(port)};});}
  var PLACEHOLDER_PORT=/^(?:some|wired|wifi|wireless|unknown) interface$/i;
+ // A link is wireless when the export names a Wi-Fi placeholder port ("WiFi Interface") or types the
+ // interface as a radio (the site map draws those links dotted).
+ var WIRELESS_PORT=/^(?:wifi|wi-fi|wireless|wlan|radio)(?: interface|\d*)$/i,WIRELESS_TYPE=/802\.11|wireless|wi-?fi|wlan|radio/i;
  function vlansFrom(v){var out=[];String(v||'').replace(/VLAN\s+(\d+)(?:\s*\(([^)]*)\))?/gi,function(_,id,name){if(!out.some(function(x){return x.id===id;}))out.push({id:id,name:name||''});return '';});return out;}
  function speedText(v){var s=present(v);return s&&!/^0 ?bps$/i.test(s)?s.replace(/\.0 /,' ').replace(/bit\/s/,'b/s'):'';}
 
@@ -135,7 +138,7 @@
    var rec=null,header=null;if(/^top /i.test(t.name))return;for(var i=0;i<RECOGNIZERS.length&&!header;i++){header=findHeader(t.rows,RECOGNIZERS[i].groups);if(header)rec=RECOGNIZERS[i];}
    if(!header)return;
    var rows=reader(t,header),before=recognized;
-   if(rec.id==='interfaces'){rows.forEach(function(get){var name=get('interface name');if(!name)return;var list=parseConnectedList(get('connected to')),n=list[0]||null;ev.interfaces.push({neighbors:list,device:get('parent device'),name:PLACEHOLDER_PORT.test(interfaceLabel(name))?'':interfaceLabel(name),description:interfaceDescription(name),admin:get('admin status'),oper:get('oper status'),mac:normalizeMAC(get('mac address')),type:get('type'),speed:speedText(get('negotiated speed')),vlans:vlansFrom(get('configuration details')),neighbor:n,source:'Auvik'});});recognized+=rows.length;}
+   if(rec.id==='interfaces'){rows.forEach(function(get){var name=get('interface name');if(!name)return;var list=parseConnectedList(get('connected to')),n=list[0]||null;ev.interfaces.push({neighbors:list,wireless:WIRELESS_PORT.test(interfaceLabel(name))||WIRELESS_TYPE.test(get('type')),device:get('parent device'),name:PLACEHOLDER_PORT.test(interfaceLabel(name))?'':interfaceLabel(name),description:interfaceDescription(name),admin:get('admin status'),oper:get('oper status'),mac:normalizeMAC(get('mac address')),type:get('type'),speed:speedText(get('negotiated speed')),vlans:vlansFrom(get('configuration details')),neighbor:n,source:'Auvik'});});recognized+=rows.length;}
    else if(rec.id==='devices'){rows.forEach(function(get){var name=get('device name');if(!name)return;var existing=ev.devices.find(function(d){return d.name===name;}),record=({name:name,type:get('type'),model:get('make & model'),ips:splitList(get('ip address(es)')),macs:splitList(get('mac address(es)')).map(normalizeMAC).filter(Boolean),networks:splitList(get('network(s)')),connected:parseThrough(get('connected to')),software:get('software version'),firmware:get('firmware version'),serial:get('serial number'),description:get('description'),status:get('status')});if(!existing){ev.devices.push(record);return;}Object.keys(record).forEach(function(k){var v=record[k];if(v&&(!Array.isArray(v)||v.length)&&(!existing[k]||Array.isArray(existing[k])&&!existing[k].length))existing[k]=v;});});recognized+=rows.length;}
    else if(rec.id==='routes'){rows.forEach(function(get){var hop=get('next hop');ev.routes.push({device:get('device name'),prefix:get('destination'),nextHop:hop==='0.0.0.0'?'':hop,metric:get('metric'),iface:get('gateway interface'),protocol:'',distance:'',source:'Auvik'});});recognized+=rows.length;}
    else if(rec.id==='arp'){rows.forEach(function(get){ev.arp.push({device:get('device name'),ip:get('ip address'),mac:normalizeMAC(get('hardware (mac) address','mac address')),iface:get('interface')});});recognized+=rows.length;}
@@ -304,10 +307,10 @@
   // name only the far port) fill in device pairs that no interface row covers. A link
   // is dropped when another link between the same devices covers both of its ports.
   var raw=[];
-  ev.interfaces.forEach(function(i){(i.neighbors&&i.neighbors.length?i.neighbors:i.neighbor?[i.neighbor]:[]).forEach(function(n){if(n&&n.device)raw.push({a:{device:i.device||ev.device,port:i.name},b:{device:n.device,port:n.port||''},source:n.protocol||i.source,ip:n.ip||'',platform:n.platform||'',portDescription:n.portDescription||'',chassis:n.chassis||'',capabilities:n.capabilities||''});});});
+  ev.interfaces.forEach(function(i){(i.neighbors&&i.neighbors.length?i.neighbors:i.neighbor?[i.neighbor]:[]).forEach(function(n){if(n&&n.device)raw.push({a:{device:i.device||ev.device,port:i.name},b:{device:n.device,port:n.port||''},source:n.protocol||i.source,media:i.wireless||n.wireless?'wireless':'',ip:n.ip||'',platform:n.platform||'',portDescription:n.portDescription||'',chassis:n.chassis||'',capabilities:n.capabilities||''});});});
   ev.interfaces=ev.interfaces.filter(function(i){return i.name;});
   var pairs=new Set(raw.map(function(l){return [deviceKey(l.a.device),deviceKey(l.b.device)].sort().join('~');}));
-  ev.devices.forEach(function(d){(d.connected||[]).forEach(function(c){var pair=[deviceKey(d.name),deviceKey(c.device)].sort().join('~');if(!pairs.has(pair))raw.push({a:{device:d.name,port:''},b:{device:c.device,port:c.port},source:'Auvik'});});});
+  ev.devices.forEach(function(d){(d.connected||[]).forEach(function(c){var pair=[deviceKey(d.name),deviceKey(c.device)].sort().join('~');if(!pairs.has(pair))raw.push({a:{device:d.name,port:''},b:{device:c.device,port:c.port},source:'Auvik',media:c.wireless?'wireless':''});});});
   function end(e){return {d:deviceKey(e.device),p:interfaceKey(e.port)};}
   function covers(big,small){var A=[end(big.a),end(big.b)],B=[end(small.a),end(small.b)];function fit(x,y){return x.d===y.d&&(!y.p||x.p===y.p);}return (fit(A[0],B[0])&&fit(A[1],B[1]))||(fit(A[0],B[1])&&fit(A[1],B[0]));}
   function weight(l){return (l.a.port?1:0)+(l.b.port?1:0);}

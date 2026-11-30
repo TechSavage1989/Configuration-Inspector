@@ -25,7 +25,8 @@ const file=(name,buffer,type)=>({name,mimeType:type||'text/plain',buffer:Buffer.
   ok(await page.locator('.site-node').count()===5,'infrastructure devices are drawn');
   const y=name=>page.locator('.site-node').filter({hasText:name}).first().evaluate(n=>n.getBoundingClientRect().top);
   ok(await y('EXAMPLE-FW1')<await y('EXAMPLE-CORE')&&await y('EXAMPLE-CORE')<await y('EXAMPLE-ACCESS1'),'tiers from the firewall down');
-  ok((await page.locator('.site-node').filter({hasText:'EXAMPLE-ACCESS1'}).textContent()).includes('1 AP · 1 device'),'attached access points and devices are summarized');
+  const clusters=await page.locator('.site-node').filter({hasText:'EXAMPLE-ACCESS1'}).locator('.node-cluster').evaluateAll(c=>c.map(x=>x.getAttribute('data-cluster')+':'+x.querySelector('text').textContent));
+  ok(clusters.length===2&&clusters[0]==='ap:1'&&clusters[1].endsWith(':1'),'attached access points and devices are summarized as count badges by kind: '+clusters.join(' '));
   ok(await page.locator('.site-edge').count()===4,'links between infrastructure devices');
   await page.locator('#sitemap-access').check();ok(await page.locator('.site-node').count()===7,'access points can be shown');await page.locator('#sitemap-access').uncheck();
   await page.setViewportSize({width:1440,height:560});await page.waitForTimeout(300);const mh0=await page.evaluate(()=>document.querySelector('.site-map-scroll').getBoundingClientRect().height);
