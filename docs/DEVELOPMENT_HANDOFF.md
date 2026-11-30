@@ -1,5 +1,17 @@
 # Configuration Inspector development handoff
 
+## 5.75.0 — Site map like a monitoring map
+
+- Owner request ("similar functionality to Auvik"). Site map: device icons by kind, link kinds with their own line
+  styles and legend entries (cabled, wireless, inferred from configurations, WAN circuits, added by hand), Hybrid /
+  Physical / Configuration views, legend toggles for device and link kinds, a card with every cable's ports, VLANs,
+  link state and speed while pointing at a link, attached-device count badges by kind, full screen, SVG / PNG export,
+  and Overview / VLANs / Ports tabs in the device panel (status, MACs, networks, firmware, description from exports).
+- Not possible with the data the app reads: live status and uptime history, alerts per device, traffic, syslog and
+  VPN tunnels (configurations' IPsec peers are not parsed into links); Auvik's L2 / L3 map views would need per-VLAN
+  neighbour data the exports do not include.
+- New test `tests/site-map-features-browser.cjs` (in `npm run test:browser`).
+
 ## 5.74.0 — Signed release executable
 
 - The `windows` job of `build-release.yml` signs `dist/Config_Inspector.exe` on pushes to `main` with Azure Artifact

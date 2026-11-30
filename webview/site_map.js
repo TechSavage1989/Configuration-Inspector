@@ -31,10 +31,10 @@
   links.forEach(function(l){var a=nodes.get(l.a),b=nodes.get(l.b);if(!a||!b||a===b)return;a.links.push(l);b.links.push(l);});
   nodes.forEach(function(n){n.shown=infra(n.role)||showAccess&&n.role==='ap'||n.open>=0;});
   // Attach hidden nodes to the shown device they connect to.
-  links.forEach(function(l){var a=nodes.get(l.a),b=nodes.get(l.b);if(!a||!b)return;if(a.shown&&!b.shown)a.attached.push({key:b.key,name:b.name,role:b.role,type:b.type,port:l.aPort,remotePort:l.bPort});else if(b.shown&&!a.shown)b.attached.push({key:a.key,name:a.name,role:a.role,type:a.type,port:l.bPort,remotePort:l.aPort});});
+  links.forEach(function(l){var a=nodes.get(l.a),b=nodes.get(l.b);if(!a||!b)return;if(a.shown&&!b.shown)a.attached.push({key:b.key,name:b.name,role:b.role,type:b.type,model:b.model||'',port:l.aPort,remotePort:l.bPort,kind:l.kind||''});else if(b.shown&&!a.shown)b.attached.push({key:a.key,name:a.name,role:a.role,type:a.type,model:a.model||'',port:l.bPort,remotePort:l.aPort,kind:l.kind||''});});
   // Cables between two devices are one link only when they are aggregated (options.groupOf names the LAG);
   // every other cable is its own link with its own port tags (owner request).
-  links.forEach(function(l,li){var a=nodes.get(l.a),b=nodes.get(l.b);if(!a||!b||!a.shown||!b.shown||a===b)return;var grp=options.groupOf?options.groupOf(l):'',key=[a.key,b.key].sort().join('\u0000')+'\u0000'+(grp||'#'+li);if(!edges.has(key))edges.set(key,{a:a.key<b.key?a.key:b.key,b:a.key<b.key?b.key:a.key,ports:[],group:grp||'',idx:edges.size});var e=edges.get(key);e.ports.push(a.key===e.a?{a:l.aPort,b:l.bPort,source:l.source}:{a:l.bPort,b:l.aPort,source:l.source});});
+  links.forEach(function(l,li){var a=nodes.get(l.a),b=nodes.get(l.b);if(!a||!b||!a.shown||!b.shown||a===b)return;var grp=options.groupOf?options.groupOf(l):'',key=[a.key,b.key].sort().join('\u0000')+'\u0000'+(grp||'#'+li);if(!edges.has(key))edges.set(key,{a:a.key<b.key?a.key:b.key,b:a.key<b.key?b.key:a.key,ports:[],group:grp||'',idx:edges.size});var e=edges.get(key);e.ports.push(a.key===e.a?{a:l.aPort,b:l.bPort,source:l.source,kind:l.kind||''}:{a:l.bPort,b:l.aPort,source:l.source,kind:l.kind||''});if(!e.kind)e.kind=l.kind||'';});
   var shown=Array.from(nodes.values()).filter(function(n){return n.shown;}),adj=new Map(shown.map(function(n){return [n.key,[]];}));
   edges.forEach(function(e){if(adj.get(e.a).indexOf(e.b)<0){adj.get(e.a).push(e.b);adj.get(e.b).push(e.a);}});
   // Tiers per connected component, breadth-first from the edge of the network.

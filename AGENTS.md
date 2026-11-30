@@ -53,6 +53,16 @@ a decision or a test on the owner's own machine (for example opening an export i
   One edge per cable (owner request): only cables whose port is in the same aggregate of an open configuration
   (`siteLinkGroup` -> `options.groupOf`) share an edge; edges of one pair share `data-sitemap-edge`.
   `tests/site-map-links-browser.cjs` checks tags, overlaps and right angles.
+- Site map like a monitoring map (owner request, 5.75.0: "like Auvik"): every `siteMapModel()` link gets `kind`
+  (`siteLinkKind`: `wired`, `wireless` from evidence `media`, `inferred` = source `configuration`, `circuit` = `wan:`
+  keys, `manual`); `SWSiteMap.layout` copies it onto edge ports, `e.kind` and `attached`. Line styles per kind live in
+  CSS (`.site-edge.kind-*`, the legend's `.link-kind.kind-*`); keep both in step. Map views (`SITE_VIEWS`) and the
+  legend toggles (`state.siteMapHideKinds`/`siteMapHideRoles`) filter devices and links BEFORE layout. Evidence marks
+  a link wireless when a port is a Wi-Fi placeholder or the interface type is a radio (`WIRELESS_PORT`/`WIRELESS_TYPE`
+  in evidence.js). Device icons are 16 px stroke paths (`SITE_ICON_PATHS`, `siteDeviceKind` splits endpoints by
+  type/name/model); node boxes use `.node-box`, never `rect:first-of-type` (cluster badges hold rects). The link card
+  (`siteHoverCard`) reads `siteMapLast`; export (`siteMapSVGText`) writes computed styles inline and drops hit
+  areas and titles. `tests/site-map-features-browser.cjs` covers all of it.
 - Site map link clean-up (`siteMapModel`): a neighbour on a logical interface (`logical()`: VLAN/loopback/tunnel
   names, `DEFAULT_VLAN`, `*_VLAN`, or an interface the export types as virtual) is not a cable; when a pair has no
   physical link, one named port on each side joins into one cable, otherwise each named port keeps an empty far port.
