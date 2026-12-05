@@ -1,5 +1,19 @@
 # Configuration Inspector development handoff
 
+## 5.75.1 — Ready for the move to the TechSavageWorks organization
+
+- The repository will move from the `TechSavage1989` account to the `TechSavageWorks` organization (same name).
+  `release()` in `webview/update_protocol.h` accepts the executable's `browser_download_url` under either owner
+  (`repositoryURLs`, exact and case-sensitive, tag and file name unchanged); any other owner is refused. The feed,
+  `repositoryURL` and the UI links stay on `TechSavage1989`: GitHub redirects them after the move (the API answers
+  the feed with a 301 to `api.github.com/repositories/<id>/...`; `fetch()` follows redirects manually and `safeURL`
+  checks only the HTTPS host, so that path already passes).
+- `scripts/backfill_portable.py` uses `GITHUB_REPOSITORY` when it is one of the two official names and accepts
+  download URLs under either owner. `build-release.yml` already uses `$GITHUB_REPOSITORY`.
+- After the move: the Azure OIDC federated credential subject in `docs/CODE_SIGNING.md`
+  (`repo:TechSavage1989@44094233/...`, ID-based) must be updated for the new owner, or signing on `main` fails.
+  Once every installed copy is on 5.75.1 or later, the constants can switch to `TechSavageWorks`.
+
 ## 5.75.0 — Site map like a monitoring map
 
 - Owner request ("similar functionality to Auvik"). Site map: device icons by kind, link kinds with their own line

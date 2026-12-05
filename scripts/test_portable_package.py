@@ -174,6 +174,25 @@ class BackfillTests(PackageFixture):
             self.run_backfill()
         self.assertEqual(self.uploads, [])
 
+    def test_repository_move_accepts_both_owners_only(self):
+        self.assertEqual(publish.current_repository({}), 'TechSavage1989/Configuration-Inspector')
+        self.assertEqual(publish.current_repository({'GITHUB_REPOSITORY': 'TechSavageWorks/Configuration-Inspector'}),
+                         'TechSavageWorks/Configuration-Inspector')
+        self.assertEqual(publish.current_repository({'GITHUB_REPOSITORY': 'evil/Configuration-Inspector'}),
+                         'TechSavage1989/Configuration-Inspector')
+        for asset in self.feed['assets']:
+            asset['browser_download_url'] = asset['browser_download_url'].replace('TechSavage1989/', 'TechSavageWorks/')
+        self.run_backfill()
+        self.assertEqual(self.uploads, [portable.ZIP, portable.SIDECAR])
+
+    def test_other_owner_download_url_fails_without_upload(self):
+        for owner in ('evil', 'techsavageworks'):
+            self.feed['assets'][0]['browser_download_url'] = (
+                f'https://github.com/{owner}/Configuration-Inspector/releases/download/v5.18.0/{portable.EXE}')
+            with self.assertRaisesRegex(ValueError, 'Unexpected release download URL'):
+                self.run_backfill()
+            self.assertEqual(self.uploads, [])
+
 
 if __name__ == '__main__':
     unittest.main()

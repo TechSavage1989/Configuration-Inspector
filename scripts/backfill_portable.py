@@ -1,12 +1,23 @@
 """Add missing portable assets to an existing release; never replace any asset."""
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 from package_portable import EXE, ZIP, SIDECAR, build, sha256, verify
 
-REPOSITORY = 'TechSavage1989/Configuration-Inspector'
+# The repository is moving from the TechSavage1989 account to the TechSavageWorks
+# organization (same name). Both are official; CI passes the current one.
+OFFICIAL_REPOSITORIES = ('TechSavage1989/Configuration-Inspector', 'TechSavageWorks/Configuration-Inspector')
+
+
+def current_repository(environ=os.environ):
+    name = environ.get('GITHUB_REPOSITORY', '')
+    return name if name in OFFICIAL_REPOSITORIES else OFFICIAL_REPOSITORIES[0]
+
+
+REPOSITORY = current_repository()
 
 
 def gh(*args):
@@ -27,7 +38,7 @@ def download(asset, tag, directory):
     name = asset['name']
     if name not in (EXE, ZIP, SIDECAR, 'SHA256SUMS'):
         raise ValueError('Unexpected download asset')
-    if asset['browser_download_url'] != f'https://github.com/{REPOSITORY}/releases/download/{tag}/{name}':
+    if asset['browser_download_url'] not in [f'https://github.com/{repo}/releases/download/{tag}/{name}' for repo in OFFICIAL_REPOSITORIES]:
         raise ValueError('Unexpected release download URL')
     digest = asset.get('digest', '')
     if not re.fullmatch(r'sha256:[0-9a-f]{64}', digest) or not 0 < asset['size'] <= 300_000_000:
