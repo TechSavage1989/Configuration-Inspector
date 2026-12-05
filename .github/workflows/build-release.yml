@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -42,7 +42,7 @@ jobs:
           name: browser-diagnostics
           path: test-results/
   windows:
-    runs-on: windows-latest
+    runs-on: ${{ vars.USE_SERVER2025 == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","Windows","server2025"]') || 'windows-latest' }}
     timeout-minutes: 15
     permissions:
       contents: read
