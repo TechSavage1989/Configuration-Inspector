@@ -15,6 +15,14 @@ namespace ci_update {
 inline constexpr const char* repository="TechSavage1989/Configuration-Inspector";
 inline constexpr const char* repositoryURL="https://github.com/TechSavage1989/Configuration-Inspector";
 inline constexpr const char* feedURL="https://api.github.com/repos/TechSavage1989/Configuration-Inspector/releases/latest";
+// The repository is moving from the TechSavage1989 account to the TechSavageWorks
+// organization (same name). GitHub then reports asset URLs under the new owner and
+// answers the feed URL with a 301 to api.github.com/repositories/<id>/..., which
+// safeURL already allows (host check only). Release URLs under either owner are
+// official; the feed and repository URLs above stay on the old owner, which redirects.
+inline constexpr std::array<const char*,2> repositoryURLs={
+ "https://github.com/TechSavage1989/Configuration-Inspector",
+ "https://github.com/TechSavageWorks/Configuration-Inspector"};
 inline constexpr const char* assetName="Config_Inspector.exe";
 inline constexpr uint64_t maxBinary=64ull*1024*1024;
 inline constexpr uint64_t maxWorkspace=96ull*1024*1024;
@@ -104,9 +112,14 @@ inline bool safeURL(const std::string& s){
  size_t p=s.find('/',8);if(p==std::string::npos)return false;auto host=s.substr(8,p-8);
  return host=="api.github.com"||host=="github.com"||host=="release-assets.githubusercontent.com"||host=="objects.githubusercontent.com";
 }
+// Exact (case-sensitive) match of the release executable's URL under an official owner.
+inline bool officialAssetURL(const std::string& url,const std::string& tag){
+ for(auto base:repositoryURLs)if(url==std::string(base)+"/releases/download/"+tag+"/"+assetName)return true;
+ return false;
+}
 struct Release {std::string version,url,sha256,notes;uint64_t size=0;};
 inline Release release(const std::string& data){auto j=parse(data);require(!j.at("draft").bit()&&!j.at("prerelease").bit(),"The update feed did not return a stable release.");auto tag=j.at("tag_name").str();require(tag.size()>1&&tag[0]=='v',"Invalid release tag.");Release r;r.version=tag.substr(1);version(r.version);if(auto b=j.find("body")){if(b->kind!=Json::null)r.notes=b->str().substr(0,16000);}auto& assets=j.at("assets");require(assets.kind==Json::array,"Invalid release assets.");
- for(auto& a:assets.items){if(a.at("name").str()!=assetName)continue;require(r.url.empty(),"Duplicate update executable.");r.url=a.at("browser_download_url").str();require(r.url==std::string(repositoryURL)+"/releases/download/"+tag+"/"+assetName,"The update URL does not belong to the official repository.");r.size=a.at("size").integer();require(r.size>=65536&&r.size<=maxBinary,"Invalid update executable size.");auto h=a.at("digest").str();require(h.compare(0,7,"sha256:")==0&&digest(h.substr(7)),"The release is missing its GitHub SHA-256 digest.");r.sha256=h.substr(7);}
+ for(auto& a:assets.items){if(a.at("name").str()!=assetName)continue;require(r.url.empty(),"Duplicate update executable.");r.url=a.at("browser_download_url").str();require(officialAssetURL(r.url,tag),"The update URL does not belong to the official repository.");r.size=a.at("size").integer();require(r.size>=65536&&r.size<=maxBinary,"Invalid update executable size.");auto h=a.at("digest").str();require(h.compare(0,7,"sha256:")==0&&digest(h.substr(7)),"The release is missing its GitHub SHA-256 digest.");r.sha256=h.substr(7);}
  require(!r.url.empty(),"This release has no Windows x64 update executable.");return r;
 }
 inline std::string windowsArgument(const std::string& arg){std::string out="\"";unsigned slashes=0;for(char c:arg){if(c=='\\'){slashes++;continue;}if(c=='"')out.append(slashes*2+1,'\\');else out.append(slashes,'\\');slashes=0;out+=c;}out.append(slashes*2,'\\');return out+'"';}
