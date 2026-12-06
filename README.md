@@ -1,88 +1,125 @@
 <p align="center">
-  <img src="webview/icon.svg" width="112" alt="Configuration Inspector icon">
+  <img src="docs/images/logo.png" width="112" alt="Configuration Inspector logo: a document with a network tree and a magnifying glass on a dark navy tile">
 </p>
 
 <h1 align="center">Configuration Inspector</h1>
-<p align="center">Explore saved network configurations, follow object relationships and compare snapshots locally.</p>
+
+<p align="center"><b>Explore saved network configurations, follow object relationships and compare snapshots, all locally on your computer.</b></p>
 
 <p align="center">
-  <a href="https://github.com/TechSavage1989/Configuration-Inspector/releases/latest">Download</a> ·
-  <a href="#getting-started">Get started</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#updates-and-settings">Updates</a> ·
-  <a href="#development">Development</a>
+  <a href="https://github.com/TechSavageWorks/Configuration-Inspector/releases/latest"><img src="https://img.shields.io/github/v/release/TechSavageWorks/Configuration-Inspector?label=latest&color=1765c5" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Windows-x64-0b1f43" alt="Windows x64">
+  <img src="https://img.shields.io/badge/runtime-WebView2-0b1f43" alt="Microsoft Edge WebView2 runtime">
+  <img src="https://img.shields.io/badge/analysis-local-ff8b17" alt="Local analysis">
+  <img src="https://img.shields.io/badge/code-signed-08b9f2" alt="Code-signed">
 </p>
 
 <p align="center">
-  <img src="docs/images/hero.png" alt="Configuration Inspector main window" width="900">
+  <a href="#download">Download</a> · <a href="#getting-started">Get started</a> · <a href="#features">Features</a> · <a href="#screenshots">Screenshots</a> · <a href="#updates-and-settings">Updates</a> · <a href="#development">Development</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/hero.png" width="900" alt="Configuration Inspector main window">
 </p>
 
 ## Features
 
+Configuration Inspector is for network engineers who need to understand, review and compare saved switch, router and firewall configurations without touching the devices.
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><h3>🔎 Find settings</h3>Browse recognized sections, follow related objects and search everything, with the original source one click away.</td>
+    <td width="33%" valign="top"><h3>🔌 Interfaces</h3>Physical port layouts, VLANs, interface groups and device information where the export has the detail.</td>
+    <td width="33%" valign="top"><h3>🗺️ Site map</h3>Open several configurations and monitoring exports to see a whole site, its links and their mismatches.</td>
+  </tr>
+  <tr>
+    <td valign="top"><h3>⚖️ Compare</h3>Compare snapshots object by object or line by line, then copy a plain-language change summary.</td>
+    <td valign="top"><h3>📋 Review and report</h3>Configuration review findings, exports with redaction and a printable client report.</td>
+    <td valign="top"><h3>🔒 Local and safe</h3>Configurations are analyzed on your computer, sensitive values are masked, and updates are signed and verified.</td>
+  </tr>
+</table>
+
+### Explore a configuration
+
 - **Find useful settings:** browse recognized configuration sections and follow related objects without losing access to original source.
 - **Understand interfaces and topology:** inspect physical layouts, VLANs, interface groups and device information where the export provides enough detail.
-- **See a whole site:** open several configurations and compare their NTP, DNS, syslog, SNMP, local users and spanning-tree settings, VLAN names, shared subnets and duplicate IP addresses on one page, and check both ends of each link for mismatched native VLANs, trunk VLANs and link aggregation.
+- **Global search:** search every original field, parsed object, section and source line of the active configuration, and supplementary data too.
+
+### See a whole site
+
+- **Site overview:** open several configurations and compare their NTP, DNS, syslog, SNMP, local users and spanning-tree settings, VLAN names, shared subnets and duplicate IP addresses on one page, and check both ends of each link for mismatched native VLANs, trunk VLANs and link aggregation.
 - **Add live network data:** open Auvik site or device reports (.xlsx or .csv) and show command output (routes, interface status, LLDP / CDP neighbors, MAC and ARP tables). The app draws a **site map** of firewalls and switches with the ports that connect them (device icons, link types, VLANs on each end of a link, attached-device counts, map views, export), and adds link state, neighbors and the devices seen on each port to the matching configuration.
+
+### Compare and report
+
 - **Compare snapshots:** inspect matched objects and their properties side by side, or compare configuration text/files with aligned lines and synchronized scrolling. Copy a plain-language **change summary** for a ticket or change record.
-- **Review findings and export:** inspect configuration review results, including unused objects, undefined or unused VLANs, access ports in VLAN 1 and trunks that carry every VLAN, and create reports for further analysis. A printable **client report** summarizes every open configuration: devices, port usage, VLANs, IP addresses and findings.
+- **Review findings and export:** inspect configuration review results, including unused objects, undefined or unused VLANs, access ports in VLAN 1 and trunks that carry every VLAN, and create reports for further analysis.
+- **Client report:** a printable report that summarizes every open configuration: devices, port usage, VLANs, IP addresses and findings.
 
 Imported configurations are analyzed **locally**. Optional device-specification downloads request public hardware definitions without sending configuration contents.
 
 ## Screenshots
 
+<table>
+  <tr>
+    <td width="50%" align="center"><b>Site map built from an Auvik site export</b><br><img src="docs/images/site-map.png" alt="Site map with a firewall, core switch and access switches"></td>
+    <td width="50%" align="center"><b>Interfaces at a glance with stack member port layouts</b><br><img src="docs/images/interfaces-at-a-glance.png" alt="Interfaces at a glance with stack member port layouts"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Aligned text comparison with change map</b><br><img src="docs/images/compare-text.png" alt="Aligned text comparison with change map"></td>
+    <td align="center"><b>Configuration review findings</b><br><img src="docs/images/config-review.png" alt="Configuration review findings"></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>More screenshots</b></summary>
+
 ### Find useful settings
 
 <table>
   <tr><td width="50%"><b>Configuration sections with related records</b><br><img src="docs/images/configuration-sections.png" alt="Configuration sections with related records" width="440"></td><td width="50%"><b>Object details with source and copy actions</b><br><img src="docs/images/object-details.png" alt="Object details with source and copy actions" width="440"></td></tr>
+  <tr><td width="50%"><b>Interface table with VLAN membership</b><br><img src="docs/images/interface-table.png" alt="Interface table with VLAN membership" width="440"></td><td width="50%"><b>Compact interface map</b><br><img src="docs/images/network-map.png" alt="Compact interface map" width="440"></td></tr>
 </table>
-
-### Interfaces and topology
-
-<table>
-  <tr><td width="50%"><b>Interfaces at a glance with stack member port layouts</b><br><img src="docs/images/interfaces-at-a-glance.png" alt="Interfaces at a glance with stack member port layouts" width="440"></td><td width="50%"><b>Interface table with VLAN membership</b><br><img src="docs/images/interface-table.png" alt="Interface table with VLAN membership" width="440"></td></tr>
-  <tr><td width="50%"><b>Compact interface map</b><br><img src="docs/images/network-map.png" alt="Compact interface map" width="440"></td><td width="50%"></td></tr>
-</table>
-
-### Global configuration search
-
-When supplementary data is open, the search also finds devices, live interfaces, neighbors, ARP entries, MAC table entries, routes and networks by name, IP address or MAC address (any notation, such as `00:00:5e:00:53:01` or `0000.5e00.5301`). Results are grouped by type, and a row of tabs above the results (**All**, **Parsed objects**, **Original fields**, **Configuration text**, **Supplementary data** and others) filters them. Matches offer **Details**, **Show on site map**, **Open configuration** or **Open interface**. With only supplementary data open, the search box still works on it.
 
 **Search results across fields, objects and source**
 
 <img src="docs/images/global-search.png" alt="Search results across fields, objects and source" width="900">
 
-### Site map and live data
+### Site and live data
 
 <table>
-  <tr><td width="50%"><b>Site map built from an Auvik site export</b><br><img src="docs/images/site-map.png" alt="Site map with a firewall, core switch and access switches" width="440"></td><td width="50%"><b>Live link state and neighbors on the interface table</b><br><img src="docs/images/live-interfaces.png" alt="Interface table with live link state and connected devices" width="440"></td></tr>
+  <tr><td width="50%"><b>Live link state and neighbors on the interface table</b><br><img src="docs/images/live-interfaces.png" alt="Interface table with live link state and connected devices" width="440"></td><td width="50%"><b>Plain-language change summary</b><br><img src="docs/images/change-summary.png" alt="Plain-language change summary" width="440"></td></tr>
 </table>
-
-### Site overview
 
 **Common settings, VLANs and addressing across every open configuration**
 
 <img src="docs/images/site-overview.png" alt="Site overview comparing settings across three switches" width="900">
 
-### Compare snapshots
+### Compare, review and export
 
 <table>
-  <tr><td width="50%"><b>Side-by-side configuration object comparison</b><br><img src="docs/images/compare-configurations.png" alt="Side-by-side configuration object comparison" width="440"></td><td width="50%"><b>Aligned text comparison with change map</b><br><img src="docs/images/compare-text.png" alt="Aligned text comparison with change map" width="440"></td></tr>
-  <tr><td width="50%"><b>Plain-language change summary</b><br><img src="docs/images/change-summary.png" alt="Plain-language change summary" width="440"></td><td width="50%"></td></tr>
-</table>
-
-### Review findings and export
-
-<table>
-  <tr><td width="50%"><b>Configuration review findings</b><br><img src="docs/images/config-review.png" alt="Configuration review findings" width="440"></td><td width="50%"><b>Convert and export with redaction</b><br><img src="docs/images/convert-and-export.png" alt="Convert and export with redaction" width="440"></td></tr>
+  <tr><td width="50%"><b>Side-by-side configuration object comparison</b><br><img src="docs/images/compare-configurations.png" alt="Side-by-side configuration object comparison" width="440"></td><td width="50%"><b>Convert and export with redaction</b><br><img src="docs/images/convert-and-export.png" alt="Convert and export with redaction" width="440"></td></tr>
   <tr><td width="50%"><b>Printable client report</b><br><img src="docs/images/client-report.png" alt="Printable client report" width="440"></td><td width="50%"></td></tr>
 </table>
 
+</details>
+
 ## Download
 
-Get **`Config_Inspector_Portable.zip`** for Windows x64 from [the latest release](https://github.com/TechSavage1989/Configuration-Inspector/releases/latest). Extract it and run **`Config_Inspector.exe`**. The ZIP includes launch instructions and third-party notices; Microsoft Edge WebView2 Evergreen Runtime must already be installed. The raw **`Config_Inspector.exe`** and browser-based **`Config_Inspector.html`** downloads remain available.
+<p>
+  <a href="https://github.com/TechSavageWorks/Configuration-Inspector/releases/latest"><b>⬇️ Get the latest release</b></a> · <a href="https://github.com/TechSavageWorks/Configuration-Inspector/releases">All releases</a>
+</p>
 
-Use **`Config_Inspector_Portable.zip.sha256`** to check the archive hash. Future releases also list it in **`SHA256SUMS`**. The ZIP added to 5.18.0 contains that release’s exact existing executable; its original downloads and checksum file are unchanged.
+| File | What it is |
+| --- | --- |
+| `Config_Inspector_Portable.zip` | Portable package for Windows x64: `Config_Inspector.exe` with launch instructions and third-party notices. Extract it and run the program. |
+| `Config_Inspector.exe` | The signed program on its own. |
+| `Config_Inspector.html` | Browser-based edition. It uses browser-managed storage and links to downloads; installation and restart are desktop-only. |
+| `Config_Inspector_Icon.svg` | The application icon. |
+| `Config_Inspector_Portable.zip.sha256` | Hash of the portable ZIP. |
+| `SHA256SUMS` | Hashes of the release files. |
+
+Microsoft Edge WebView2 Evergreen Runtime must already be installed. The ZIP added to 5.18.0 contains that release's exact existing executable; its original downloads and checksum file are unchanged.
 
 ## Requirements
 
@@ -99,14 +136,33 @@ Arista EOS and Huawei VRP configuration text is recognized under its own vendor 
 
 ## Getting started
 
-1. Open [the latest release](https://github.com/TechSavage1989/Configuration-Inspector/releases/latest) and download **`Config_Inspector_Portable.zip`** for Windows x64.
+1. Open [the latest release](https://github.com/TechSavageWorks/Configuration-Inspector/releases/latest) and download **`Config_Inspector_Portable.zip`** for Windows x64.
 2. Extract all files into a writable local folder and launch **`Config_Inspector.exe`** from there (not inside the ZIP viewer). **Microsoft Edge WebView2 Evergreen Runtime** must already be installed; no companion application files are needed.
 3. Open or drag in a saved network configuration. Use the sidebar to explore the recognized sections, interfaces and linked objects.
 4. Inspect the original source when a field needs context. Load another configuration when you want to compare snapshots, then export the results you need to keep.
 
-Prefer a browser-based edition? The same release includes **`Config_Inspector.html`**. It uses browser-managed storage and links to downloads; executable installation and restart are desktop-only capabilities.
+Prefer a browser-based edition? The same release includes **`Config_Inspector.html`**.
 
 ## How to use
+
+- **Overview:** opens with a **Device summary** (hostname, vendor, model, firmware, addresses, services and counts), the top review findings, interfaces at a glance and a policy summary.
+- **Sidebar:** **Workspace** (overview, device information, review, site overview and comparison), the configuration areas found in the export, and **Source & export**.
+- **View source:** on any section page, shows the original configuration lines for that section.
+- **Search:** the top search box, **/** or **Ctrl/Cmd+K** searches the active configuration.
+- **Site:** **Add files** to open more configurations or monitoring data, then **Site overview** and **Site map**.
+- **Compare:** **Compare configs** in the sidebar, then **Config objects**, **Config text / files** or **Migration validation**.
+- **Report:** **Convert & export → Client report**, then **Print or save as PDF**.
+- **Recent files:** reopen a recent configuration from the start screen.
+
+| Keys | What they do |
+| --- | --- |
+| / or Ctrl/Cmd+K | Search the active configuration |
+| F7 / Shift+F7 | Next / previous difference in a text comparison |
+| Arrows, Page Up/Down, Home/End | Move through the focused change map |
+| Esc | Leave the full-screen site map |
+
+<details>
+<summary><b>Pages, sidebar and interface map</b></summary>
 
 The **Overview** opens with a **Device summary**: hostname, vendor and OS, model or stack, firmware, serial number, management address, default gateway, DNS, NTP, syslog, time zone and domain, with port usage, VLAN, route or rule and finding counts. The top review findings, interfaces at a glance and policy summary follow. Original export fields and file details sit in collapsed sections on **Device information**. On any section page, **View source** on the file line shows the original configuration lines for that section. Long port lists are shortened to ranges such as `Gi1/0/1-20`, and the full list appears on hover.
 
@@ -120,7 +176,10 @@ Headers stay at the top while you scroll: page tabs, each panel's title with its
 
 Use the sidebar to move between recognized configuration views, follow object links for context, and compare snapshots before exporting your findings. Consult original source for unsupported or ambiguous settings; this app does not apply changes to devices.
 
-## Global configuration search
+</details>
+
+<details>
+<summary><b>Global configuration search</b></summary>
 
 Use the top search box, **/** or **Ctrl/Cmd+K** to search the active configuration
 across original fields, parsed objects, native sections, displayed source text
@@ -154,7 +213,10 @@ indexing, matching and counting; revealing them still requires the existing
 visibility control. Indexes/results are invalidated on replacement or masking
 changes. Large searches yield to the UI and superseded work is canceled.
 
-## Site overview
+</details>
+
+<details>
+<summary><b>Site overview</b></summary>
 
 Open two or more configurations from the same site (**Add files**) and choose **Site overview** in the sidebar. A row of tabs at the top (**Settings**, **VLANs**, **Duplicate addresses**, **Shared subnets**, **Device mentions**, **Link checks**, each with its count) shows one section at a time; the page scrolls as one and the tabs and column headings stay at the top. It compares only what the exports contain:
 
@@ -169,7 +231,10 @@ Open two or more configurations from the same site (**Add files**) and choose **
   - **Spanning-tree root:** no switch sets a bridge priority, several share the lowest one, or the switch that wins has fewer links than another.
   - Links come from imported neighbor data when there is any, otherwise from port descriptions that name the other device.
 
-## Supplementary data and the site map
+</details>
+
+<details>
+<summary><b>Supplementary data and the site map</b></summary>
 
 Configurations say how a device is set up; monitoring exports and command output say what was actually connected and up. Open them with **Add files**, drag them in, or paste command output into **Paste**: Neighbours a monitoring tool reports on VLAN interfaces, loopbacks or tunnels are routing neighbours, not cables, so they are not drawn as links, and a switch port reported against both a firewall's data port and its HA heartbeat port is drawn to the data port.
 
@@ -191,7 +256,10 @@ Values in these tables (MAC and IP addresses, ports, device names) can be copied
 
 Supplementary data describes the network when it was collected. It is never merged into a configuration or an export, is kept in memory only, and is cleared with **Clear workspace**. Older `.xls` workbooks are not supported; save them as .xlsx or CSV.
 
-## Compare configurations
+</details>
+
+<details>
+<summary><b>Compare configurations</b></summary>
 
 Open **Compare configs** in the sidebar and select a mode. **Migration validation** is for device replacements and vendor changes: put the original configuration on the left and the new one on the right, and it lists everything that is different, missing or only on the new device. The two everyday modes are:
 
@@ -260,21 +328,28 @@ text differences, while object comparison still reports the change. CRLF/LF line
 endings compare equivalently; a missing final newline remains visible. These are
 comparison tools, not an editor, merge tool or full Notepad++ plugin replacement.
 
+</details>
+
+<details>
+<summary><b>Network diagram (preview)</b></summary>
+
+**Preview features.** **App settings > Preview features > Network diagram (preview)** adds a **Network diagram** page to the sidebar. It draws a network page with real faceplates, a site map, port maps, port inventory, wireless and VLAN pages from the open configurations and monitoring exports, using the same engine as NetworkDiagramStudio, in the background. Download the pages as an editable Visio file, SVG or printable HTML, or as a project file to edit in NetworkDiagramStudio. By default it draws the devices you opened configurations for and their access points; **Every other device** adds the rest. It is a preview: pages cannot be edited inside Config Inspector yet. Details are in [docs/network-diagram.md](docs/network-diagram.md).
+
+</details>
+
 ## Updates and settings
 
-### Storage and privacy
+Open **App settings → App updates**, or use the update notice in the corner of the window. Choose **Download update**, then **Review and restart**. Automatic checks start as soon as the interface is ready and run every six hours while the app is open; nothing downloads or restarts automatically. See [UPDATING.md](docs/UPDATING.md) for installation, rollback, storage and trust details.
 
-Dropdowns and suggestion lists open a menu in the app's own style. A suggestion list (such as a model or cable type) shows every choice when you click it, even when the box already holds text, and narrows as you type. Text boxes show a **×** button while they hold text, to clear them in one click.
+| What | Where |
+| --- | --- |
+| App data (desktop) | `%LOCALAPPDATA%\ConfigInspectorWebView`, or the folder chosen in **App settings** (takes effect on the next launch) |
+| Browser edition data | Browser-managed storage |
+| Imported configuration files | Stay in their original locations |
+| Theme | **Dark** / **Light** button at the top of the window (remembered) |
 
-The **Dark** / **Light** button at the top of the window switches between the dark and light themes (the choice is remembered). Open **App settings** from the sidebar or native File menu to choose the desktop data folder and manage stored app data. The default desktop location is **`%LOCALAPPDATA%\ConfigInspectorWebView`**, outside the executable folder; changing the location takes effect on the next launch.
-
-- Imported configuration files remain in their original locations.
-- **Recent files** on the start screen remember only each file's name, device name, vendor and location, never its contents. Reopening reads the file again from its folder. Remove entries, use **Clear list**, or delete stored data to forget them.
-- Device-specification downloads can be disabled in **Device information**; cached definitions remain available offline.
-- **Delete stored data** also removes update caches, backups and update preferences. It does not delete configuration files or exports. Read the [storage guide](webview/APP_STORAGE.txt) before clearing data you may need for recovery.
-- Never commit private configuration exports or credentials to this repository.
-
-### Updating the app
+<details>
+<summary><b>Updating the app in detail</b></summary>
 
 Open **App settings → App updates**, or use the update notice in the corner of the window. It shows the installed and new versions side by side and a **What’s new** card with the highlights of the release (**All release notes** expands the rest). Choose **Download update**: a progress bar shows how much has downloaded and the percentage, then turns green while the download is verified. Then choose **Review and restart**, which lists what happens during the restart, and confirm installation after saving your work.
 
@@ -286,30 +361,51 @@ During an update, loaded configurations and the comparison are encrypted using W
 
 Close additional copies of the same executable before installing and keep the application folder writable. A failed download leaves the current executable unchanged. Update checks do not send configuration contents or require GitHub credentials.
 
-**Preview features.** **App settings > Preview features > Network diagram (preview)** adds a **Network diagram** page to the sidebar. It draws a network page with real faceplates, a site map, port maps, port inventory, wireless and VLAN pages from the open configurations and monitoring exports, using the same engine as NetworkDiagramStudio, in the background. Download the pages as an editable Visio file, SVG or printable HTML, or as a project file to edit in NetworkDiagramStudio. By default it draws the devices you opened configurations for and their access points; **Every other device** adds the rest. It is a preview: pages cannot be edited inside Config Inspector yet. Details are in [docs/network-diagram.md](docs/network-diagram.md).
-
 See [UPDATING.md](docs/UPDATING.md) for installation, rollback, storage and trust details.
+
+</details>
+
+<details>
+<summary><b>Storage and privacy</b></summary>
+
+Dropdowns and suggestion lists open a menu in the app's own style. A suggestion list (such as a model or cable type) shows every choice when you click it, even when the box already holds text, and narrows as you type. Text boxes show a **×** button while they hold text, to clear them in one click.
+
+The **Dark** / **Light** button at the top of the window switches between the dark and light themes (the choice is remembered). Open **App settings** from the sidebar or native File menu to choose the desktop data folder and manage stored app data. The default desktop location is **`%LOCALAPPDATA%\ConfigInspectorWebView`**, outside the executable folder; changing the location takes effect on the next launch.
+
+- Imported configuration files remain in their original locations.
+- **Recent files** on the start screen remember only each file's name, device name, vendor and location, never its contents. Reopening reads the file again from its folder. Remove entries, use **Clear list**, or delete stored data to forget them.
+- Device-specification downloads can be disabled in **Device information**; cached definitions remain available offline.
+- **Delete stored data** also removes update caches, backups and update preferences. It does not delete configuration files or exports. Read the [storage guide](webview/APP_STORAGE.txt) before clearing data you may need for recovery.
+- Never commit private configuration exports or credentials to this repository.
+
+</details>
 
 ## Troubleshooting
 
-| Problem | What to do |
-| --- | --- |
-| The app does not open or shows an empty window | Install the **Microsoft Edge WebView2 Evergreen Runtime**, then extract the ZIP to a local folder and run **`Config_Inspector.exe`** from there, not from inside the ZIP viewer. |
-| Windows warns about an unrecognized app | Releases from 5.74.0 are signed, but SmartScreen can still warn about a new signed release until it has built up reputation. Check the publisher under **Properties → Digital Signatures**, and the download against **`Config_Inspector_Portable.zip.sha256`** or **`SHA256SUMS`** from the same release, before running it. |
-| A setting is missing from the structured views | Unsupported or ambiguous syntax is kept in original source rather than interpreted. Use **global search** with **Raw text**, or open the object's original source. |
-| *"The application folder is not writable"* | Move the executable to a folder your account can write to, then use **App settings → App updates** again. |
-| *"Close other copies of this app before installing the update"* | Close every other window running the same executable, then choose **Review and restart** again. |
-| *"GitHub has temporarily limited update requests"* | Several copies on the same network share GitHub's request allowance. Automatic checks pause for the delay GitHub reports and then resume; **Help → Check for updates** can be retried later. |
-| The updated version does not start | The previous executable is restored automatically if the new one does not finish opening within 90 seconds. For manual recovery, see [Installation and recovery](docs/UPDATING.md#installation-and-recovery). |
-| Supplementary data does not appear on a configuration | The hostname in the export or prompt must match the configuration's hostname (the domain is ignored), or one of its interface addresses must match. Otherwise choose the configuration under **Applies to** on the **Supplementary data** page. |
-| Hardware details are missing or out of date | Specification downloads use exact model matches and can be disabled in **Device information**; cached definitions work offline. Refresh them there, or see [device specifications](webview/DEVICE_SPECIFICATIONS.txt). |
+- **The app does not open or shows an empty window:** Install the **Microsoft Edge WebView2 Evergreen Runtime**, then extract the ZIP to a local folder and run **`Config_Inspector.exe`** from there, not from inside the ZIP viewer.
+- **Windows warns about an unrecognized app:** Releases from 5.74.0 are signed, but SmartScreen can still warn about a new signed release until it has built up reputation. Check the publisher under **Properties → Digital Signatures**, and the download against **`Config_Inspector_Portable.zip.sha256`** or **`SHA256SUMS`** from the same release, before running it.
+- **A setting is missing from the structured views:** Unsupported or ambiguous syntax is kept in original source rather than interpreted. Use **global search** with **Raw text**, or open the object's original source.
+- **"The application folder is not writable":** Move the executable to a folder your account can write to, then use **App settings → App updates** again.
+- **"Close other copies of this app before installing the update":** Close every other window running the same executable, then choose **Review and restart** again.
+- **"GitHub has temporarily limited update requests":** Several copies on the same network share GitHub's request allowance. Automatic checks pause for the delay GitHub reports and then resume; **Help → Check for updates** can be retried later.
+- **The updated version does not start:** The previous executable is restored automatically if the new one does not finish opening within 90 seconds. For manual recovery, see [Installation and recovery](docs/UPDATING.md#installation-and-recovery).
+- **Supplementary data does not appear on a configuration:** The hostname in the export or prompt must match the configuration's hostname (the domain is ignored), or one of its interface addresses must match. Otherwise choose the configuration under **Applies to** on the **Supplementary data** page.
+- **Hardware details are missing or out of date:** Specification downloads use exact model matches and can be disabled in **Device information**; cached definitions work offline. Refresh them there, or see [device specifications](webview/DEVICE_SPECIFICATIONS.txt).
 
 ## Development
+
+Read [AGENTS.md](AGENTS.md) and the [development handoff](docs/DEVELOPMENT_HANDOFF.md) first; the shared organization standard is in [docs/REPOSITORY_STANDARDS.md](docs/REPOSITORY_STANDARDS.md). Use **Node.js 20 or later** and **Python 3**.
+
+```sh
+npm ci
+npm run test:core
+python3 -m unittest discover -s scripts -p "test_*.py" -v
+```
 
 The **Network diagram** tool is turned off for now while it is reworked; its code, tests and documentation are kept in the repository, see [docs/network-diagram.md](docs/network-diagram.md). Release 5.68.0 is the last release with it.
 
 <details>
-<summary>Build, checks and release safeguards</summary>
+<summary><b>Build, checks and release safeguards</b></summary>
 
 Source, vendor importers, public example fixtures, tests and the editable [application icon](webview/icon.svg) are included. Use **Node.js 20 or later** and **Python 3**.
 

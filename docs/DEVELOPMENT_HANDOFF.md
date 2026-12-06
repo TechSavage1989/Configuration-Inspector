@@ -1,5 +1,7 @@
 # Configuration Inspector development handoff
 
+- Documentation (Dec 6 2026, docs only, no version change): README.md moved to the shared showcase layout of docs/REPOSITORY_STANDARDS.md (logo in docs/images/logo.png, resized from webview/icon.png; long walkthroughs in collapsible blocks); the standard file was updated to the shared version.
+
 ## Quicker releases: core checks per release, full suite nightly (no version change)
 
 - Owner decision (2026-12-06): quicker releases with fewer tests. The `checks` job of `build-release.yml` now runs
