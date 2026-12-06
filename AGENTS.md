@@ -9,8 +9,15 @@ Update all consumers and tests together for intentional path moves; preserve arc
 entry names, complete editable source, licenses and historical release notes.
 Do not commit build output, private configuration backups or client reports.
 
-Run python3 -m unittest discover -s scripts -p "test_*.py" -v and the complete
-existing CI checks before promotion. New root entries require an intentional review
+Before promotion, run python3 -m unittest discover -s scripts -p "test_*.py" -v and the
+quick core checks (`npm run test:core`, plus the other steps of the `checks` job).
+Owner's standing instruction (2026-12-06): quicker releases, fewer tests. Releases are gated
+on the core checks only (fast unit tests, launch and main-feature browser smoke tests, and
+the slower tests of the areas a change touches: `AREAS` in `scripts/core-checks.cjs`); the
+complete suite (`npm test`, `npm run test:browser`) runs nightly in
+`.github/workflows/nightly-full-tests.yml`, not per release. A failed nightly run is fixed
+in the next change. Add a new test to `npm test`/`test:browser`, and to `CORE_BROWSER` or an
+`AREAS` entry only when it is quick or guards that area. New root entries require an intentional review
 of the allowlist and a reason in the change description; never relax it to a glob.
 Rebase older feature branches on current main and rerun checks after integration.
 Organization changes do not authorize version bumps, releases, tag/asset replacement
