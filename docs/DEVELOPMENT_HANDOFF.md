@@ -1,5 +1,16 @@
 # Configuration Inspector development handoff
 
+## Quicker releases: core checks per release, full suite nightly (no version change)
+
+- Owner decision (2026-12-06): quicker releases with fewer tests. The `checks` job of `build-release.yml` now runs
+  `scripts/core-checks.cjs` instead of `npm test` and `npm run test:browser`: every fast unit test except
+  `diagram-tests`/`diagram-variety-tests`, eleven quick browser smoke tests (`CORE_BROWSER`: launch, navigation,
+  updater, main pages, site map), and the slower tests for areas the change touches (`AREAS`, matched on files changed
+  since the PR base or the previous `main` commit; with no base every area runs). Changed test files always run.
+  Static checks, the Python script tests, the C++ updater tests and the Windows build are unchanged.
+- `.github/workflows/nightly-full-tests.yml` runs the complete suite at 08:17 UTC every night and on demand.
+- Locally: `npm run test:core` (compares with `origin/main`; `--base <ref>`, `--list` to see the plan).
+
 ## 5.75.1 — Ready for the move to the TechSavageWorks organization
 
 - The repository will move from the `TechSavage1989` account to the `TechSavageWorks` organization (same name).

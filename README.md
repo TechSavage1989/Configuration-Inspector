@@ -327,6 +327,12 @@ npx playwright install chromium
 npm run test:browser
 ```
 
+Run the quick core checks that gate every pull request and release (fast unit tests, launch and main-feature browser smoke tests, and the slower tests of the areas a change touches):
+
+```sh
+npm run test:core
+```
+
 On Windows, install Visual Studio Build Tools with the **C++ desktop workload and Windows SDK**, then run:
 
 ```bat
@@ -340,7 +346,7 @@ For an authorized application release:
 
 1. Change `VERSION`, then run `python scripts/version.py` and `python webview/embed_features.py`.
 2. Add release notes in `docs/releases/VERSION.md` using the actual version number and commit the changes to `main`.
-3. The [build workflow](.github/workflows/build-release.yml) runs regression, browser and Windows installation tests, then publishes only after checks pass.
+3. The [build workflow](.github/workflows/build-release.yml) runs the quick core checks and Windows installation tests, then publishes only after checks pass. The complete regression and browser suite runs every night in the [nightly workflow](.github/workflows/nightly-full-tests.yml).
 
 Keep the public download name `Config_Inspector.exe`. Installation preserves the user's chosen filename and folder. Existing published versions are not overwritten; documentation-only updates must not bump `VERSION`. For an existing version, the publish job only adds missing portable ZIP/sidecar assets from its downloaded, digest-verified published EXE, never the rebuilt CI binary. It refuses conflicting assets and never replaces `SHA256SUMS`. GitHub source archives provide versioned source downloads. No separate publishing credential or update service is needed.
 
